@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Horizon | Event Management</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <span class="logo-icon">◈</span>
+        <h1 class="logo-text">Event Horizon</h1>
+      </div>
+      <p class="logo-tagline">Your gateway to unforgettable experiences</p>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <section class="search-section">
+      <div class="search-wrap">
+
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search events by name or date…"
+          aria-label="Search events"
+        />
+      </div>
+    </section>
+
+    <section class="form-section">
+      <h2 class="section-title">Add New Event</h2>
+      <div id="formWarning" class="form-warning hidden" role="alert">
+        ⚠ Please fill in all fields before adding an event.
+      </div>
+      <div class="event-form">
+        <div class="form-group">
+          <label for="eventName">Event Name</label>
+          <input type="text" id="eventName" placeholder="e.g. Tech Summit 2025" />
+        </div>
+        <div class="form-group">
+          <label for="eventDate">Event Date</label>
+          <input type="date" id="eventDate" />
+        </div>
+        <div class="form-group full-width">
+          <label for="eventDesc">Event Description</label>
+          <textarea id="eventDesc" rows="3" placeholder="Describe the event…"></textarea>
+        </div>
+        <div class="form-group full-width">
+          <button id="addEventBtn" class="btn-add" onclick="addEvent()">
+            + Add Event
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="events-section">
+      <h2 class="section-title">
+        Upcoming & Past Events
+        <span class="event-count" id="eventCount">0 events</span>
+      </h2>
+      <div class="legend">
+        <span class="legend-dot upcoming"></span> Upcoming
+        <span class="legend-dot past"></span> Past
+      </div>
+      <div id="eventList" class="event-list">
+      </div>
+      <p id="noResults" class="no-results hidden">No events match your search.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Designed & developed by <strong>M. Ibad Malik</strong> &mdash; <span id="footerYear"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
